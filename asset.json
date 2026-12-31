@@ -1,0 +1,145 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
+  "schema": 1,
+  "name": "desktop-speakers",
+  "title": "Desktop speakers",
+  "description": "An adjustable pair of small computer speakers for Blender, with removable grilles, moving cones and knobs that turn.",
+  "version": "1.0.0",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/desktop-speakers",
+  "tags": ["2000s", "audio", "computer", "desk", "electronics", "music", "speaker"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "recipes": ["Desktop speakers.json"],
+  "interface": {
+    "offers": [
+      {
+        "name": "Desktop speakers",
+        "kind": "collection",
+        "file": "Desktop speakers.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.088, "min": 0.07, "max": 0.16, "description": "Of each speaker"},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.11, "min": 0.08, "max": 0.2},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.205, "min": 0.15, "max": 0.32},
+          {
+            "name": "Apart",
+            "type": "number",
+            "unit": "m",
+            "default": 0.5,
+            "min": 0.18,
+            "max": 2.0,
+            "description": "Between the middles of the two"
+          },
+          {
+            "name": "Turned in",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.12,
+            "min": 0.0,
+            "max": 0.8,
+            "description": "Towards the person listening"
+          },
+          {
+            "name": "Drivers",
+            "type": "integer",
+            "default": 1,
+            "min": 1,
+            "max": 2,
+            "description": "In each speaker. 2 adds a small one at the top"
+          },
+          {"name": "Grilles", "type": "integer", "default": 1, "min": 0, "max": 1, "choices": ["Off", "On"], "description": "0 off, 1 on"},
+          {"name": "Volume", "type": "number", "unit": "rad", "default": 0.6, "min": -2.4, "max": 2.4},
+          {"name": "Tone", "type": "number", "unit": "rad", "default": 0.0, "min": -2.4, "max": 2.4},
+          {
+            "name": "Cones moved",
+            "type": "number",
+            "default": 0.0,
+            "min": -1.0,
+            "max": 1.0,
+            "description": "1 is all the way out, and -1 is all the way in"
+          },
+          {"name": "Light", "type": "integer", "default": 1, "min": 0, "max": 1, "choices": ["Off", "On"], "description": "0 off, 1 on"},
+          {
+            "name": "Colour",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 2,
+            "choices": ["Black", "Silver", "White"],
+            "description": "0 Black, 1 Silver, 2 White"
+          },
+          {"name": "Wear", "type": "number", "unit": "factor", "default": 0.2, "min": 0.0, "max": 1.0},
+          {
+            "name": "Cables",
+            "type": "integer",
+            "default": 1,
+            "min": 0,
+            "max": 2,
+            "choices": ["None", "Between the speakers", "With a sound lead"],
+            "description": "0 None, 1 Between the speakers, 2 With a sound lead"
+          },
+          {
+            "name": "Power cord",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 2,
+            "choices": ["None", "On the floor", "To a socket"],
+            "description": "0 None, 1 On the floor, 2 To a socket"
+          },
+          {
+            "name": "Above the floor",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.6,
+            "description": "How high it stands, so the cord can reach down"
+          },
+          {"name": "Cord reach", "type": "number", "unit": "m", "default": 0.5, "min": 0.25, "max": 1.5},
+          {
+            "name": "Wall",
+            "type": "number",
+            "unit": "m",
+            "default": 0.1,
+            "min": 0.07,
+            "max": 0.6,
+            "description": "From the back to the wall"
+          },
+          {"name": "Socket height", "type": "number", "unit": "m", "default": 0.35, "min": 0.2, "max": 1.2, "description": "From the floor"},
+          {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/computer-cable": "1.2.0",
+      "StoryUniverseStudio/foam-rubber": "1.0.0",
+      "StoryUniverseStudio/led-display": "1.0.0",
+      "StoryUniverseStudio/modern-paper": "1.1.0",
+      "StoryUniverseStudio/perforated-metal": "1.0.0",
+      "StoryUniverseStudio/plastic": "1.1.1",
+      "StoryUniverseStudio/powder-coat": "1.1.1",
+      "StoryUniverseStudio/power-cord": "1.2.0",
+      "StoryUniverseStudio/speaker-body": "1.0.0",
+      "StoryUniverseStudio/speaker-driver": "1.0.0",
+      "StoryUniverseStudio/zinc-plated-steel": "1.0.1"
+    },
+    "build": {
+      "StoryUniverseStudio/asset-format": "1.9.0",
+      "StoryUniverseStudio/computer-cable": "1.2.0",
+      "StoryUniverseStudio/foam-rubber": "1.0.0",
+      "StoryUniverseStudio/led-display": "1.0.0",
+      "StoryUniverseStudio/modern-paper": "1.1.0",
+      "StoryUniverseStudio/perforated-metal": "1.0.0",
+      "StoryUniverseStudio/plastic": "1.1.1",
+      "StoryUniverseStudio/powder-coat": "1.1.1",
+      "StoryUniverseStudio/power-cord": "1.2.0",
+      "StoryUniverseStudio/speaker-body": "1.0.0",
+      "StoryUniverseStudio/speaker-driver": "1.0.0",
+      "StoryUniverseStudio/zinc-plated-steel": "1.0.1"
+    }
+  }
+}

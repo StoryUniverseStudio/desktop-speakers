@@ -1,0 +1,397 @@
+{
+  "recipe": 1,
+  "name": "Desktop speakers",
+  "size": 0.1,
+  "controls": [
+    {"name": "Width", "as": "W", "default": 0.088, "min": 0.07, "max": 0.16, "unit": "m", "about": "Of each speaker"},
+    {"name": "Depth", "as": "D", "default": 0.11, "min": 0.08, "max": 0.2, "unit": "m"},
+    {"name": "Height", "as": "H", "default": 0.205, "min": 0.15, "max": 0.32, "unit": "m"},
+    {"name": "Apart", "as": "S", "default": 0.5, "min": 0.18, "max": 2, "unit": "m", "about": "Between the middles of the two"},
+    {"name": "Turned in", "as": "T", "default": 0.12, "min": 0, "max": 0.8, "unit": "rad", "about": "Towards the person listening"},
+    {"name": "Drivers", "as": "N", "default": 1, "min": 1, "max": 2, "about": "In each speaker. 2 adds a small one at the top"},
+    {"name": "Grilles", "as": "R", "default": 1, "min": 0, "max": 1, "on_off": true},
+    {"name": "Volume", "as": "Y", "default": 0.6, "min": -2.4, "max": 2.4, "unit": "rad", "motion": true},
+    {"name": "Tone", "as": "Z", "default": 0.0, "min": -2.4, "max": 2.4, "unit": "rad", "motion": true},
+    {
+      "name": "Cones moved",
+      "as": "C",
+      "default": 0.0,
+      "min": -1,
+      "max": 1,
+      "about": "1 is all the way out, and -1 is all the way in",
+      "motion_lost": true
+    },
+    {"name": "Light", "as": "L", "default": 1, "min": 0, "max": 1, "on_off": true},
+    {
+      "name": "Colour",
+      "as": "F",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "choices": [{"value": 0, "name": "Black"}, {"value": 1, "name": "Silver"}, {"value": 2, "name": "White"}]
+    },
+    {"name": "Wear", "as": "A", "default": 0.2, "min": 0, "max": 1, "unit": "share"},
+    {
+      "name": "Cables",
+      "as": "J",
+      "default": 1,
+      "min": 0,
+      "max": 2,
+      "choices": [{"value": 0, "name": "None"}, {"value": 1, "name": "Between the speakers"}, {"value": 2, "name": "With a sound lead"}]
+    },
+    {
+      "name": "Power cord",
+      "as": "K",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "choices": [{"value": 0, "name": "None"}, {"value": 1, "name": "On the floor"}, {"value": 2, "name": "To a socket"}]
+    },
+    {
+      "name": "Above the floor",
+      "as": "B",
+      "default": 0.0,
+      "min": 0,
+      "max": 1.6,
+      "unit": "m",
+      "about": "How high it stands, so the cord can reach down"
+    },
+    {"name": "Cord reach", "as": "M", "default": 0.5, "min": 0.25, "max": 1.5, "unit": "m"},
+    {"name": "Wall", "as": "V", "default": 0.1, "min": 0.07, "max": 0.6, "unit": "m", "about": "From the back to the wall"},
+    {"name": "Socket height", "as": "X", "default": 0.35, "min": 0.2, "max": 1.2, "unit": "m", "about": "From the floor"}
+  ],
+  "worked_out": {
+    "DS": "=min(0.727*W,0.55*(H-0.0605))",
+    "DT": "=0 if N<1.5 else 0.5625*DS",
+    "ZB": "=(H+0.0355)/2 if N<1.5 else 0.052+DS/2",
+    "ZS": "=H-0.0165-0.28125*DS",
+    "SI": "=sin(T)",
+    "CO": "=cos(T)",
+    "RX": "=S/2-0.012*CO+D/2*SI",
+    "RY": "=0.012*SI+D/2*CO",
+    "LX": "=-RX",
+    "LY": "=RY",
+    "QX": "=S/2+0.012*CO+D/2*SI",
+    "QY": "=D/2*CO-0.012*SI"
+  },
+  "uses": {
+    "computer-cable": "github:StoryUniverseStudio/computer-cable",
+    "foam-rubber": "github:StoryUniverseStudio/foam-rubber",
+    "led-display": "github:StoryUniverseStudio/led-display",
+    "modern-paper": "github:StoryUniverseStudio/modern-paper",
+    "perforated-metal": "github:StoryUniverseStudio/perforated-metal",
+    "plastic": "github:StoryUniverseStudio/plastic",
+    "powder-coat": "github:StoryUniverseStudio/powder-coat",
+    "power-cord": "github:StoryUniverseStudio/power-cord",
+    "speaker-body": "github:StoryUniverseStudio/speaker-body",
+    "speaker-driver": "github:StoryUniverseStudio/speaker-driver",
+    "zinc-plated-steel": "github:StoryUniverseStudio/zinc-plated-steel"
+  },
+  "parts": {
+    "Speaker body": "speaker-body/Speaker body",
+    "Speaker driver": "speaker-driver/Speaker driver",
+    "Computer cable": "computer-cable/Computer cable",
+    "Power cord": "power-cord/Power cord"
+  },
+  "materials": {
+    "Black plastic": "plastic/Plastic",
+    "Silver plastic": "plastic/Plastic",
+    "White plastic": "plastic/Plastic",
+    "Black textured plastic": "plastic/Plastic",
+    "White textured plastic": "plastic/Plastic",
+    "Grey plastic": "plastic/Plastic",
+    "Black soft plastic": "plastic/Plastic",
+    "Black perforated metal": "perforated-metal/Perforated metal",
+    "Steel perforated metal": "perforated-metal/Perforated metal",
+    "White perforated metal": "perforated-metal/Perforated metal",
+    "Black foam rubber": "foam-rubber/Foam rubber",
+    "Black card": "modern-paper/Modern paper",
+    "Black powder coat": "powder-coat/Powder coat",
+    "Green digits": "led-display/LED display",
+    "Unlit digits": "led-display/LED display",
+    "Zinc-plated steel": "zinc-plated-steel/Zinc-plated steel"
+  },
+  "places": [{"name": "left", "at": ["=-S/2", 0, 0], "turn": [0, 0, "=T"]}, {"name": "right", "at": ["=S/2", 0, 0], "turn": [0, 0, "=-T"]}],
+  "pieces": [
+    {
+      "name": "left cabinet",
+      "on": "left",
+      "part": "Speaker body",
+      "settings": {
+        "Width": "=W",
+        "Depth": "=D",
+        "Height": "=H",
+        "Driver size": "=DS",
+        "Second driver size": "=DT",
+        "Controls": false,
+        "Edge wear": "=A",
+        "Seed": 1
+      },
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black plastic", "Silver plastic", "White plastic"]},
+        "Front": {"choose": "=F", "from": ["Black textured plastic", "Black textured plastic", "White textured plastic"]},
+        "Grille": {"choose": "=F", "from": ["Black perforated metal", "Steel perforated metal", "White perforated metal"]},
+        "Knob": {"choose": "=F", "from": ["Silver plastic", "Silver plastic", "Grey plastic"]},
+        "Mark": {"choose": "=F", "from": ["Black plastic", "Black plastic", "White plastic"]},
+        "Light": {"choose": "=L", "from": ["Unlit digits", "Green digits"]},
+        "Feet": "Black foam rubber"
+      }
+    },
+    {
+      "name": "left grille",
+      "on": "left",
+      "part": "Speaker body",
+      "open": true,
+      "settings": {
+        "Part": "Grille",
+        "Width": "=W",
+        "Depth": "=D",
+        "Height": "=H",
+        "Driver size": "=DS",
+        "Second driver size": "=DT",
+        "Edge wear": "=A",
+        "Seed": 1
+      },
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black plastic", "Silver plastic", "White plastic"]},
+        "Front": {"choose": "=F", "from": ["Black textured plastic", "Black textured plastic", "White textured plastic"]},
+        "Grille": {"choose": "=F", "from": ["Black perforated metal", "Steel perforated metal", "White perforated metal"]},
+        "Knob": {"choose": "=F", "from": ["Silver plastic", "Silver plastic", "Grey plastic"]},
+        "Mark": {"choose": "=F", "from": ["Black plastic", "Black plastic", "White plastic"]},
+        "Light": {"choose": "=L", "from": ["Unlit digits", "Green digits"]},
+        "Feet": "Black foam rubber"
+      },
+      "show": "=R"
+    },
+    {
+      "name": "left driver",
+      "on": "left",
+      "at": [0, "=0.006-D/2", "=ZB"],
+      "part": "Speaker driver",
+      "settings": {"Size": "=DS", "Cone moved": "=C", "Edge wear": "=A"},
+      "materials": {
+        "Frame": "Black textured plastic",
+        "Surround": "Black foam rubber",
+        "Cone": "Black card",
+        "Cap": "Black plastic",
+        "Magnet": "Black powder coat"
+      }
+    },
+    {
+      "name": "left small driver",
+      "on": "left",
+      "at": [0, "=0.006-D/2", "=ZS"],
+      "part": "Speaker driver",
+      "settings": {"Size": "=max(0.02,DT)", "Edge wear": "=A", "Seed": 2},
+      "materials": {
+        "Frame": "Black textured plastic",
+        "Surround": "Black foam rubber",
+        "Cone": "Black card",
+        "Cap": "Black plastic",
+        "Magnet": "Black powder coat"
+      },
+      "show": "=N-1"
+    },
+    {
+      "name": "right cabinet",
+      "on": "right",
+      "part": "Speaker body",
+      "settings": {
+        "Width": "=W",
+        "Depth": "=D",
+        "Height": "=H",
+        "Driver size": "=DS",
+        "Second driver size": "=DT",
+        "Controls": true,
+        "Edge wear": "=A",
+        "Seed": 2
+      },
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black plastic", "Silver plastic", "White plastic"]},
+        "Front": {"choose": "=F", "from": ["Black textured plastic", "Black textured plastic", "White textured plastic"]},
+        "Grille": {"choose": "=F", "from": ["Black perforated metal", "Steel perforated metal", "White perforated metal"]},
+        "Knob": {"choose": "=F", "from": ["Silver plastic", "Silver plastic", "Grey plastic"]},
+        "Mark": {"choose": "=F", "from": ["Black plastic", "Black plastic", "White plastic"]},
+        "Light": {"choose": "=L", "from": ["Unlit digits", "Green digits"]},
+        "Feet": "Black foam rubber"
+      }
+    },
+    {
+      "name": "right grille",
+      "on": "right",
+      "part": "Speaker body",
+      "open": true,
+      "settings": {
+        "Part": "Grille",
+        "Width": "=W",
+        "Depth": "=D",
+        "Height": "=H",
+        "Driver size": "=DS",
+        "Second driver size": "=DT",
+        "Edge wear": "=A",
+        "Seed": 2
+      },
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black plastic", "Silver plastic", "White plastic"]},
+        "Front": {"choose": "=F", "from": ["Black textured plastic", "Black textured plastic", "White textured plastic"]},
+        "Grille": {"choose": "=F", "from": ["Black perforated metal", "Steel perforated metal", "White perforated metal"]},
+        "Knob": {"choose": "=F", "from": ["Silver plastic", "Silver plastic", "Grey plastic"]},
+        "Mark": {"choose": "=F", "from": ["Black plastic", "Black plastic", "White plastic"]},
+        "Light": {"choose": "=L", "from": ["Unlit digits", "Green digits"]},
+        "Feet": "Black foam rubber"
+      },
+      "show": "=R"
+    },
+    {
+      "name": "right driver",
+      "on": "right",
+      "at": [0, "=0.006-D/2", "=ZB"],
+      "part": "Speaker driver",
+      "settings": {"Size": "=DS", "Cone moved": "=C", "Edge wear": "=A"},
+      "materials": {
+        "Frame": "Black textured plastic",
+        "Surround": "Black foam rubber",
+        "Cone": "Black card",
+        "Cap": "Black plastic",
+        "Magnet": "Black powder coat"
+      }
+    },
+    {
+      "name": "right small driver",
+      "on": "right",
+      "at": [0, "=0.006-D/2", "=ZS"],
+      "part": "Speaker driver",
+      "settings": {"Size": "=max(0.02,DT)", "Edge wear": "=A", "Seed": 2},
+      "materials": {
+        "Frame": "Black textured plastic",
+        "Surround": "Black foam rubber",
+        "Cone": "Black card",
+        "Cap": "Black plastic",
+        "Magnet": "Black powder coat"
+      },
+      "show": "=N-1"
+    },
+    {
+      "name": "volume knob",
+      "on": "right",
+      "at": [0.008, "=-D/2", 0.0245],
+      "turn": [0, "=-Y", 0],
+      "part": "Speaker body",
+      "settings": {"Part": "Knob", "Edge wear": "=A", "Seed": 3},
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black plastic", "Silver plastic", "White plastic"]},
+        "Front": {"choose": "=F", "from": ["Black textured plastic", "Black textured plastic", "White textured plastic"]},
+        "Grille": {"choose": "=F", "from": ["Black perforated metal", "Steel perforated metal", "White perforated metal"]},
+        "Knob": {"choose": "=F", "from": ["Silver plastic", "Silver plastic", "Grey plastic"]},
+        "Mark": {"choose": "=F", "from": ["Black plastic", "Black plastic", "White plastic"]},
+        "Light": {"choose": "=L", "from": ["Unlit digits", "Green digits"]},
+        "Feet": "Black foam rubber"
+      }
+    },
+    {
+      "name": "tone knob",
+      "on": "right",
+      "at": [0.0265, "=-D/2", 0.0245],
+      "turn": [0, "=-Z", 0],
+      "part": "Speaker body",
+      "settings": {"Part": "Knob", "Edge wear": "=A", "Seed": 3},
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black plastic", "Silver plastic", "White plastic"]},
+        "Front": {"choose": "=F", "from": ["Black textured plastic", "Black textured plastic", "White textured plastic"]},
+        "Grille": {"choose": "=F", "from": ["Black perforated metal", "Steel perforated metal", "White perforated metal"]},
+        "Knob": {"choose": "=F", "from": ["Silver plastic", "Silver plastic", "Grey plastic"]},
+        "Mark": {"choose": "=F", "from": ["Black plastic", "Black plastic", "White plastic"]},
+        "Light": {"choose": "=L", "from": ["Unlit digits", "Green digits"]},
+        "Feet": "Black foam rubber"
+      }
+    },
+    {
+      "name": "speaker link",
+      "path": {
+        "points": [
+          ["=LX", "=LY-0.0008", 0.0345],
+          ["=LX+0.01*SI", "=LY+0.012", 0.0335],
+          ["=LX+0.03*SI", "=LY+0.03", 0.018],
+          ["=LX+0.01", "=LY+0.042", 0.004],
+          ["=LX+0.05", "=LY+0.047", 0.0014],
+          ["=0-S*0.1", "=LY+0.055", 0.0014],
+          ["=S*0.12", "=LY+0.040", 0.0014],
+          ["=RX-0.045", "=LY+0.046", 0.0014],
+          ["=RX-0.01", "=LY+0.042", 0.004],
+          ["=RX-0.03*SI", "=LY+0.03", 0.018],
+          ["=RX-0.01*SI", "=LY+0.012", 0.0335],
+          ["=RX", "=RY-0.0008", 0.0345]
+        ],
+        "smooth": true,
+        "resolution": 12
+      },
+      "part": "Computer cable",
+      "settings": {"End": "Plain", "Route": "Curve", "Thickness": 0.0026},
+      "materials": {"Cover": "Black soft plastic", "Metal": "Zinc-plated steel", "Insert": "White plastic"},
+      "show": "=1 if J>0.5 else 0"
+    },
+    {
+      "name": "sound lead",
+      "path": {
+        "points": [
+          ["=QX", "=QY-0.0008", 0.0345],
+          ["=QX-0.01*SI", "=QY+0.012", 0.0335],
+          ["=QX+0.002", "=QY+0.03", 0.018],
+          ["=QX+0.014", "=QY+0.042", 0.004],
+          ["=QX+0.045", "=QY+0.052", 0.0016],
+          ["=QX+0.10", "=QY+0.045", 0.0016],
+          ["=QX+0.17", "=QY+0.058", 0.0016],
+          ["=QX+0.22", "=QY+0.056", 0.0022],
+          ["=QX+0.245", "=QY+0.055", 0.0044]
+        ],
+        "smooth": true,
+        "resolution": 12
+      },
+      "part": "Computer cable",
+      "settings": {"End": "Audio", "Route": "Curve", "Thickness": 0.0028},
+      "materials": {"Cover": "Black soft plastic", "Metal": "Zinc-plated steel", "Insert": "White plastic"},
+      "show": "=1 if J>1.5 else 0"
+    },
+    {
+      "name": "power cord on the floor",
+      "on": "right",
+      "at": [0, "=D/2-0.0008", 0.052],
+      "part": "Power cord",
+      "settings": {
+        "Route": "Floor",
+        "Plug": "Two pin",
+        "Thickness": 0.0045,
+        "Drop": "=B+0.052",
+        "Reach": "=M",
+        "Wall": "=V",
+        "Socket height": "=X",
+        "Edge wear": "=A"
+      },
+      "materials": {"Cover": "Black soft plastic", "Metal": "Zinc-plated steel"},
+      "show": "=1 if abs(K-1)<0.5 else 0"
+    },
+    {
+      "name": "power cord to a socket",
+      "on": "right",
+      "at": [0, "=D/2-0.0008", 0.052],
+      "part": "Power cord",
+      "settings": {
+        "Route": "Socket",
+        "Plug": "Two pin",
+        "Thickness": 0.0045,
+        "Drop": "=B+0.052",
+        "Reach": "=M",
+        "Wall": "=V",
+        "Socket height": "=X",
+        "Edge wear": "=A"
+      },
+      "materials": {"Cover": "Black soft plastic", "Metal": "Zinc-plated steel"},
+      "show": "=1 if abs(K-2)<0.5 else 0"
+    }
+  ],
+  "ready_made": [
+    {"name": "Desktop speakers"},
+    {"name": "Desktop speakers silver", "settings": {"Colour": 1, "Drivers": 2, "Height": 0.225}},
+    {"name": "Desktop speakers without grilles", "settings": {"Grilles": 0, "Drivers": 2}}
+  ]
+}
